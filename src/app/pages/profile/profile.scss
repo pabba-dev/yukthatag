@@ -1,0 +1,222 @@
+.page-banner {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #283593 50%, #1a237e 100%);
+  color: var(--white);
+  padding: 70px 0;
+  text-align: center;
+
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1.15rem;
+    opacity: 0.85;
+  }
+}
+
+.profile-content {
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 36px;
+  background: linear-gradient(135deg, #f8fafc, #f0f4ff);
+  border-bottom: 1px solid var(--border-color);
+
+  .profile-avatar-large {
+    flex-shrink: 0;
+
+    img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--white);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 2.2rem;
+      border: 4px solid var(--white);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .profile-info {
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      margin-bottom: 4px;
+    }
+
+    .email {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      margin-bottom: 12px;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+
+        &.verified {
+          background: #e8f5e9;
+          color: var(--primary-green);
+        }
+
+        &.unverified {
+          background: #fff3e0;
+          color: var(--accent-orange);
+        }
+
+        &.provider {
+          background: #e3f2fd;
+          color: var(--primary-blue);
+        }
+      }
+    }
+  }
+}
+
+.profile-details {
+  padding: 36px;
+
+  .detail-section {
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark-text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      i {
+        color: var(--primary-blue);
+      }
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      .detail-item {
+        label {
+          display: block;
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: var(--gray-text);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 6px;
+        }
+
+        p {
+          font-size: 0.92rem;
+          color: var(--dark-text);
+          font-weight: 500;
+
+          &.uid {
+            font-size: 0.75rem;
+            font-family: monospace;
+            color: var(--gray-text);
+            word-break: break-all;
+          }
+        }
+      }
+    }
+  }
+}
+
+.profile-actions {
+  padding: 24px 36px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 12px;
+
+  .btn {
+    i {
+      margin-right: 6px;
+    }
+  }
+}
+
+.not-logged-in {
+  text-align: center;
+  padding: 80px 20px;
+
+  i {
+    font-size: 4rem;
+    color: var(--gray-text);
+    opacity: 0.4;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--gray-text);
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .profile-details {
+    padding: 24px 20px;
+
+    .detail-section .detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .page-banner h1 {
+    font-size: 2rem;
+  }
+}

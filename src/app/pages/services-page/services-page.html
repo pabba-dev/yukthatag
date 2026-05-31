@@ -1,0 +1,48 @@
+<section class="services-page">
+  <div class="page-banner">
+    <div class="container">
+      <h1>Our Products & Services</h1>
+      <p>Comprehensive solutions across Defense, Trade, Finance & Real Estate</p>
+    </div>
+  </div>
+
+  <div class="container services-content">
+    @for (service of servicesList; track service.id) {
+      <div class="service-detail" [id]="service.id" [class]="'service-detail ' + service.colorClass">
+        <div class="service-detail-header">
+          <div class="service-detail-icon">
+            <i [class]="service.icon"></i>
+          </div>
+          <div>
+            <h2>{{ service.title }}</h2>
+            <p class="service-tagline">{{ service.tagline }}</p>
+          </div>
+        </div>
+        <div class="service-detail-content">
+          <p class="service-desc">{{ service.description }}</p>
+          <div class="service-features">
+            @for (item of service.items; track item) {
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <span>{{ item }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Revenue Model Section -->
+    <div class="revenue-section">
+      <h2 class="section-title"><span class="green">Revenue</span> <span class="blue">Model</span></h2>
+      <div class="revenue-grid">
+        @for (stream of revenueStreams; track stream.title) {
+          <div class="revenue-card">
+            <h4>{{ stream.title }}</h4>
+            <p>{{ stream.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

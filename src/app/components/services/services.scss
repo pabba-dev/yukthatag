@@ -1,0 +1,118 @@
+.services {
+  padding: 80px 0;
+  background: var(--light-bg);
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+      &::before {
+        transform: scaleX(1);
+      }
+
+      .service-icon {
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        color: var(--white);
+        transform: rotateY(180deg);
+      }
+
+      .service-link {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: var(--light-bg);
+      color: var(--primary-blue);
+      font-size: 2rem;
+      transition: all 0.4s ease;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--dark-text);
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-green);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+
+      i {
+        font-size: 0.75rem;
+        transition: transform 0.3s;
+      }
+
+      &:hover i {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .services .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services .services-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,21 @@
+<section class="services">
+  <div class="container">
+    <h2 class="section-title">
+      Our <span class="green">Products</span> & <span class="blue">Services</span>
+    </h2>
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card">
+          <div class="service-icon">
+            <i [class]="service.icon"></i>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a routerLink="/services" [fragment]="service.id" class="service-link">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

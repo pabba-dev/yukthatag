@@ -1,0 +1,55 @@
+<section class="solutions-page">
+  <div class="page-banner">
+    <div class="container">
+      <h1>Our Solutions</h1>
+      <p>We bridge market gaps by providing reliable partnerships, seamless trade, and scalable operational solutions</p>
+    </div>
+  </div>
+
+  <div class="container solutions-content">
+    <!-- Problems We Solve -->
+    <div class="problems-section">
+      <h2 class="section-title"><span class="blue">Problems</span> <span class="green">We Solve</span></h2>
+      <p class="section-subtitle">Businesses face fragmented solutions, regulatory hurdles, and inefficiencies that slow growth and limit market potential.</p>
+      <div class="problems-grid">
+        @for (problem of problems; track problem.title) {
+          <div class="problem-card">
+            <div class="problem-icon">
+              <i [class]="problem.icon"></i>
+            </div>
+            <h4>{{ problem.title }}</h4>
+            <p>{{ problem.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Our Solutions -->
+    <div class="solutions-section">
+      <h2 class="section-title"><span class="green">Our</span> <span class="blue">Solutions</span></h2>
+      <div class="solutions-grid">
+        @for (solution of solutions; track solution.title) {
+          <div class="solution-card">
+            <div class="solution-number">{{ solution.number }}</div>
+            <h4>{{ solution.title }}</h4>
+            <p>{{ solution.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Future Roadmap -->
+    <div class="roadmap-section">
+      <h2 class="section-title"><span class="green">Future</span> <span class="blue">Roadmap</span></h2>
+      <div class="roadmap-grid">
+        @for (item of roadmap; track item.title) {
+          <div class="roadmap-card">
+            <div class="roadmap-bar"></div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+.page-banner {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #283593 50%, #1a237e 100%);
+  color: var(--white);
+  padding: 70px 0;
+  text-align: center;
+
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.solutions-content {
+  padding: 80px 20px;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--gray-text);
+  max-width: 700px;
+  margin: -1.5rem auto 3rem;
+  line-height: 1.7;
+}
+
+// Problems Section
+.problems-section {
+  margin-bottom: 100px;
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .problem-card {
+    padding: 30px 24px;
+    border-radius: 16px;
+    border: 2px solid #ffcdd2;
+    background: #fff8f8;
+    text-align: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(198, 40, 40, 0.1);
+    }
+
+    .problem-icon {
+      width: 55px;
+      height: 55px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--primary-red);
+      color: var(--white);
+      font-size: 1.2rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+  }
+}
+
+// Solutions Section
+.solutions-section {
+  margin-bottom: 100px;
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .solution-card {
+    padding: 36px;
+    border-radius: 16px;
+    border: 2px solid #c8e6c9;
+    background: #f8fff8;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
+      border-color: var(--primary-green);
+    }
+
+    .solution-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-green);
+      opacity: 0.3;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 0.92rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+    }
+  }
+}
+
+// Roadmap Section
+.roadmap-section {
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .roadmap-card {
+    padding: 30px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+
+      .roadmap-bar {
+        height: 100%;
+      }
+    }
+
+    .roadmap-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--accent-orange), var(--primary-red));
+      transition: height 0.4s ease;
+      border-radius: 0 0 4px 0;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 12px;
+      padding-left: 12px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+      padding-left: 12px;
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .problems-section .problems-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .roadmap-section .roadmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .problems-section .problems-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .solutions-section .solutions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-section .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner h1 {
+    font-size: 2rem;
+  }
+}
