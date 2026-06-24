@@ -14,6 +14,7 @@ export class Header {
   isScrolled = false;
   mobileMenuOpen = false;
   profileMenuOpen = false;
+  servicesOpen = false;
 
   constructor(
     public firebaseService: FirebaseService,
@@ -35,6 +36,13 @@ export class Header {
 
   toggleMobileMenu() {
     this.mobileMenuOpen = !this.mobileMenuOpen;
+    document.body.style.overflow = this.mobileMenuOpen ? 'hidden' : '';
+  }
+
+  closeMobileMenu() {
+    this.mobileMenuOpen = false;
+    this.servicesOpen = false;
+    document.body.style.overflow = '';
   }
 
   toggleProfileMenu() {

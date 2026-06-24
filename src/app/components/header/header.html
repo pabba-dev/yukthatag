@@ -22,11 +22,14 @@
 <!-- Main Navigation -->
 <nav class="navbar" [class.scrolled]="isScrolled">
   <div class="container nav-content">
+
+    <!-- Logo -->
     <a routerLink="/" class="logo">
-      <img src="assets/images/yukthatag.png" alt="Yuktha Associates Group" class="logo-img">
+      <img src="assets/images/yukthatag.webp" alt="Yuktha Associates Group" class="logo-img">
     </a>
 
-    <ul class="nav-links" [class.active]="mobileMenuOpen">
+    <!-- Desktop nav links -->
+    <ul class="nav-links">
       <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
       <li><a routerLink="/about" routerLinkActive="active">About Us</a></li>
       <li class="dropdown">
@@ -42,21 +45,18 @@
       <li><a routerLink="/team">Our Team</a></li>
       <li><a routerLink="/contact" routerLinkActive="active">Contact Us</a></li>
 
-      <!-- Auth: Show Login or Profile -->
+      <!-- Auth -->
       @if (firebaseService.currentUser$ | async; as user) {
         <li class="nav-auth profile-dropdown">
           <button class="profile-btn" (click)="toggleProfileMenu()">
             @if (user.photoURL) {
               <img [src]="user.photoURL" [alt]="user.displayName || 'Profile'" class="profile-avatar">
             } @else {
-              <div class="profile-avatar-placeholder">
-                <i class="fas fa-user"></i>
-              </div>
+              <div class="profile-avatar-placeholder"><i class="fas fa-user"></i></div>
             }
             <span class="profile-name">{{ user.displayName || (user.email ? user.email.split('@')[0] : 'User') }}</span>
             <i class="fas fa-chevron-down chevron" [class.open]="profileMenuOpen"></i>
           </button>
-
           @if (profileMenuOpen) {
             <div class="profile-menu">
               <div class="profile-menu-header">
@@ -84,10 +84,104 @@
       }
     </ul>
 
-    <button class="mobile-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen" aria-label="Toggle navigation menu">
+    <!-- Hamburger button (mobile only) -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-label="Toggle navigation menu">
       <span [class.open]="mobileMenuOpen"></span>
       <span [class.open]="mobileMenuOpen"></span>
       <span [class.open]="mobileMenuOpen"></span>
     </button>
   </div>
 </nav>
+
+<!-- ─── Mobile Drawer ──────────────────────────── -->
+<div class="mobile-drawer" [class.open]="mobileMenuOpen">
+
+  <!-- Drawer header with logo + close -->
+  <div class="drawer-header">
+    <a routerLink="/" class="drawer-logo" (click)="closeMobileMenu()">
+      <img src="assets/images/yukthatag.webp" alt="Yuktha Associates Group">
+    </a>
+    <button class="drawer-close" (click)="closeMobileMenu()" aria-label="Close menu">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Drawer nav links -->
+  <nav class="drawer-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+       (click)="closeMobileMenu()">
+      <i class="fas fa-home"></i> Home
+    </a>
+    <a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">
+      <i class="fas fa-info-circle"></i> About Us
+    </a>
+
+    <!-- Services accordion -->
+    <div class="drawer-accordion" [class.open]="servicesOpen">
+      <button class="drawer-accordion-btn" (click)="servicesOpen = !servicesOpen">
+        <span><i class="fas fa-concierge-bell"></i> Services</span>
+        <i class="fas fa-chevron-down acc-arrow"></i>
+      </button>
+      <div class="drawer-accordion-body">
+        <a routerLink="/services" fragment="defense" (click)="closeMobileMenu()">Defense & Railway Contracting</a>
+        <a routerLink="/services" fragment="stockmarket" (click)="closeMobileMenu()">Stock Market Partnerships</a>
+        <a routerLink="/services" fragment="importexport" (click)="closeMobileMenu()">Import & Export Solutions</a>
+        <a routerLink="/services" fragment="realestate" (click)="closeMobileMenu()">Real Estate & Home Loans</a>
+      </div>
+    </div>
+
+    <a routerLink="/solutions" routerLinkActive="active" (click)="closeMobileMenu()">
+      <i class="fas fa-lightbulb"></i> Solutions
+    </a>
+    <a routerLink="/team" routerLinkActive="active" (click)="closeMobileMenu()">
+      <i class="fas fa-users"></i> Our Team
+    </a>
+    <a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">
+      <i class="fas fa-envelope"></i> Contact Us
+    </a>
+  </nav>
+
+  <!-- Drawer footer auth -->
+  <div class="drawer-footer">
+    @if (firebaseService.currentUser$ | async; as user) {
+      <div class="drawer-user">
+        <div class="drawer-user-avatar">
+          @if (user.photoURL) {
+            <img [src]="user.photoURL" [alt]="user.displayName || 'User'">
+          } @else {
+            <i class="fas fa-user"></i>
+          }
+        </div>
+        <div class="drawer-user-info">
+          <p class="name">{{ user.displayName || 'User' }}</p>
+          <p class="email">{{ user.email }}</p>
+        </div>
+      </div>
+      <div class="drawer-user-actions">
+        <a routerLink="/profile" (click)="closeMobileMenu()">
+          <i class="fas fa-user-circle"></i> My Profile
+        </a>
+        <a routerLink="/dashboard" (click)="closeMobileMenu()">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <button class="drawer-logout" (click)="logout(); closeMobileMenu()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    } @else {
+      <a routerLink="/login" class="drawer-login-btn" (click)="closeMobileMenu()">
+        <i class="fas fa-sign-in-alt"></i> Login to Your Account
+      </a>
+      <a routerLink="/register" class="drawer-register-btn" (click)="closeMobileMenu()">
+        Create Account
+      </a>
+    }
+  </div>
+</div>
+
+<!-- Backdrop -->
+@if (mobileMenuOpen) {
+  <div class="mobile-backdrop" (click)="closeMobileMenu()"></div>
+}
